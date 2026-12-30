@@ -79,6 +79,10 @@ jobs:
       - name: 运行接口测试（覆盖率门槛 80%）
         run: uv run pytest
 
+      # pytest 只初始化 shiguang_mall_test，独立自检使用 MYSQL_DB 指定的库。
+      - name: 初始化死信自检数据库
+        run: uv run python -c "from app.db.migrate import upgrade_to_head; upgrade_to_head()"
+
       - name: 死信链路自检（Kafka 服务容器）
         env:
           KAFKA_BOOTSTRAP_SERVERS: 127.0.0.1:9092
