@@ -1,0 +1,23 @@
+# 本地钩子：提交前格式化与静态检查，推送前跑全量测试
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.4
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy（app/core、app/jobs、app/support）
+        entry: uv run mypy
+        language: system
+        pass_filenames: false
+        files: ^(app|migrations|tests|scripts)/
+      - id: pytest
+        name: pytest（接口测试）
+        entry: uv run pytest
+        language: system
+        pass_filenames: false
+        stages: [pre-push]

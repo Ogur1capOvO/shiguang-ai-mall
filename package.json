@@ -1,0 +1,23 @@
+{
+  "name": "shiguang-market",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server:python": "cd server-python && uv run uvicorn app.main:app --port 8080",
+    "server:java": "cd server-java && mvn -q -DskipTests spring-boot:run",
+    "server:java:jar": "cd server-java && mvn -q -DskipTests package && java -jar target/mall-server-1.0.0.jar"
+  },
+  "dependencies": {
+    "pinia": "^2.2.6",
+    "vue": "^3.5.13",
+    "vue-router": "^4.4.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^6.0.7"
+  }
+}

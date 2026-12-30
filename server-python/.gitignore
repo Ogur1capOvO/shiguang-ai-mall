@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+upload/
+*.egg-info/
+
+.mypy_cache/
+/models/
+/vectors/

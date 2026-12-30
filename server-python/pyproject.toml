@@ -1,0 +1,78 @@
+[project]
+name = "shiguang-mall-server"
+version = "1.0.0"
+description = "拾光市集 · FastAPI + SQLAlchemy 2.0 后端（对齐原 Spring Boot 版接口契约）"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.115.6",
+    "uvicorn[standard]==0.34.0",
+    "sqlalchemy==2.0.36",
+    "pymysql==1.1.1",
+    "cryptography==44.0.0",
+    "pydantic==2.10.4",
+    "pydantic-settings==2.7.0",
+    "pyjwt==2.10.1",
+    "bcrypt==4.2.1",
+    "python-multipart==0.0.20",
+    "alembic==1.14.0",
+    "redis==5.2.1",
+    "prometheus-fastapi-instrumentator==7.1.0",
+    "sentry-sdk==3.1.0",
+    "confluent-kafka>=2.16.2",
+    "langchain-core==1.9.6",
+    "langchain-openai==1.8.11",
+    "onnxruntime>=1.21,<2",
+    "tokenizers>=0.21,<1",
+    "numpy>=2,<3",
+    "langgraph>=1.0,<2",
+    "pypdf>=6,<8",
+    "python-docx>=1.2,<2",
+    "langfuse>=3,<5",
+    "pillow>=11,<14",
+    "mcp>=1.9,<2",
+    "sqlite-vec>=0.1.6,<0.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==8.3.4",
+    "httpx==0.28.1",
+    "ruff==0.8.4",
+    "pytest-cov==7.1.0",
+    "mypy==2.5.0",
+    "pre-commit==4.7.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --cov=app --cov-report=term-missing:skip-covered --cov-fail-under=80"
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+omit = ["app/seeders/*"]
+
+[tool.coverage.report]
+skip_empty = true
+show_missing = true
+
+[tool.mypy]
+python_version = "3.12"
+files = ["app/core", "app/jobs", "app/support"]
+check_untyped_defs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+ignore_missing_imports = true

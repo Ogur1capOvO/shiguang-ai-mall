@@ -1,0 +1,21 @@
+node_modules
+dist
+.npm-cache
+.shots
+*.local
+.DS_Store
+
+server-java/target
+
+server-java/upload
+
+
+# Local configuration and developer tools
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+*.log
+*.pem
+*.key

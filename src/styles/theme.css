@@ -1,0 +1,57 @@
+/* ============================================================
+   拾光市集 · 设计系统（变量 / 重置 / 通用控件）
+   来源：设计稿 styles.css，去掉画布相关规则后成为应用基础层
+   ============================================================ */
+
+:root{
+  --brand:#FF5A2D;        /* 珊瑚橙 · 唯一行动色 */
+  --brand-deep:#E84A1E;
+  --brand-soft:#FFF0EA;
+  --ink:#23272B;          /* 正文深墨 */
+  --ink-2:#4A5057;
+  --mut:#7A8188;          /* 次要文字 */
+  --line:#ECE9E2;         /* 边框 */
+  --bg:#FAF7F2;           /* 暖白底 */
+  --card:#FFFFFF;
+  --green:#1FA25A;
+  --green-bg:#E7F6ED;
+  --amber:#C77E12;
+  --amber-bg:#FCF1DE;
+  --red:#D6453D;
+  --red-bg:#FCECEA;
+  --blue:#2E6BD8;
+  --blue-bg:#EAF1FD;
+  --radius:14px;
+  --shadow:0 2px 8px rgba(35,35,35,.05),0 10px 30px rgba(35,35,35,.06);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body,#app{height:100%}
+body{font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;min-width:1200px}
+svg{fill:currentColor}
+b{font-weight:700}
+em{font-style:normal}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{background:none;border:none;cursor:pointer}
+input,select,textarea{outline:none}
+ul{list-style:none}
+
+/* ============ 通用控件 ============ */
+.tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:500;white-space:nowrap}
+.tag.green{background:var(--green-bg);color:var(--green)}
+.tag.red{background:var(--red-bg);color:var(--red)}
+.tag.amber{background:var(--amber-bg);color:var(--amber)}
+.tag.blue{background:var(--blue-bg);color:var(--blue)}
+.tag.gray{background:#F0EFEC;color:var(--mut)}
+
+.btn-primary{background:var(--brand);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 6px 16px rgba(255,90,45,.25)}
+.btn-lg{width:100%;padding:13px;font-size:15px;border-radius:12px}
+.btn-primary:hover{background:var(--brand-deep)}
+.btn-primary:disabled{opacity:.6;cursor:not-allowed;box-shadow:none}
+.btn-primary:disabled:hover{background:var(--brand)}
+
+/* 价格 */
+.g-price{display:flex;align-items:baseline;color:var(--brand);font-weight:700;font-size:18px;gap:2px}
+.g-price i{font-style:normal;font-size:12px}
+.g-price .g-old{color:#B9B5AD;font-weight:400;font-size:12px;text-decoration:line-through;margin-left:6px}

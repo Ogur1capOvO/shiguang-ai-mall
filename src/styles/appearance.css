@@ -1,0 +1,344 @@
+/* ============================================================
+   用户端外观设置：深色 / 护眼 / 大字号
+   作用域仅限买家端根节点 .scr-web，管理端完全不受影响
+   ============================================================ */
+
+/* ---------- 主题变量：深色 ---------- */
+.scr-web[data-theme='dark']{
+  --brand:#FF6B45;
+  --brand-deep:#FF8A66;
+  --brand-soft:#3A241C;
+  --ink:#EDEAE4;
+  --ink-2:#C6CBD1;
+  --mut:#98A0A8;
+  --line:#2E343B;
+  --bg:#15181B;
+  --card:#1E2329;
+  --green:#4BD08A;
+  --green-bg:#16301F;
+  --amber:#E8B45C;
+  --amber-bg:#33290F;
+  --amber-line:#4A3A14;
+  --red:#F38078;
+  --red-bg:#3A1B18;
+  --blue:#7BA6F0;
+  --blue-bg:#15233B;
+  --surface-2:#262C32;
+  --img-bg:#2A3037;
+  --shadow:0 2px 8px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  background:var(--bg);
+  color:var(--ink);
+  color-scheme:dark;
+}
+
+/* ---------- 主题变量：护眼（暖米色低蓝光） ---------- */
+.scr-web[data-theme='eye']{
+  --brand:#D9531F;
+  --brand-deep:#BF4517;
+  --brand-soft:#F7E4D8;
+  --ink:#3E372E;
+  --ink-2:#5C5347;
+  --mut:#837768;
+  --line:#E3D6C1;
+  --bg:#F2EADB;
+  --card:#FAF4E9;
+  --green:#1C8A4D;
+  --green-bg:#E4F0DE;
+  --amber:#A9670A;
+  --amber-bg:#F6E8CB;
+  --amber-line:#E6D3A8;
+  --red:#C4453C;
+  --red-bg:#F6E0DA;
+  --blue:#2C63C4;
+  --blue-bg:#E4EBF5;
+  --surface-2:#F1E7D5;
+  --img-bg:#EDE2CD;
+  --shadow:0 2px 8px rgba(90,70,40,.08),0 10px 30px rgba(90,70,40,.1);
+  background:var(--bg);
+  color:var(--ink);
+  color-scheme:light;
+}
+
+/* ---------- 卡片 / 面板底色 ---------- */
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .web-top,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .gcard,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .cart-sheet,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .cart-settle,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .mu-meta,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .mine-order,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .mine-service,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .modal-card,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .coupon-card,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .order-card,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .oc-foot,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .od-block,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .sk-card{
+  background:var(--card);
+}
+
+/* ---------- 次级底色（表头 / 输入框 / 步骤器） ---------- */
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .web-search,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .cs-head,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .oc-head,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .stepper i,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .stepper button,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .pay-method,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .modal-card .f-input,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .empty .empty-ico,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .tag.gray{
+  background:var(--surface-2);
+}
+
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .modal-card .f-input:focus-within{
+  background:var(--card);
+}
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .modal-card .f-input.err{
+  background:var(--red-bg);
+}
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .modal-close:hover{
+  background:var(--surface-2);
+}
+
+/* 登录弹窗的模式切换（组件内 scoped 样式，需要单独覆盖） */
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .mode-tabs{
+  background:var(--surface-2);
+}
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .mode-tabs button.on{
+  background:var(--card);
+}
+
+/* ---------- 图片占位底色 ---------- */
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .g-img,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .dg-main,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .dg-thumbs span,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .cs-img,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .ol-img,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .oc-thumb,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .od-thumb{
+  background-color:var(--img-bg);
+}
+
+/* ---------- 浅色文字统一降到 --mut ---------- */
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .g-info em,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .p-sec-head span,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .crumb,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .lt-view,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .oc-time,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .oc-canceled,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .od-step b,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .od-step span,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .d-old,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .cs-total .old,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .g-price .g-old,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .modal-hint,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .cp-info span,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .empty,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .web-search{
+  color:var(--mut);
+}
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .web-search input::placeholder{
+  color:var(--mut);
+}
+
+/* ---------- 细分隔线 ---------- */
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .cs-row,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .ol-row,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .oc-item,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .od-item{
+  border-color:var(--line);
+}
+
+/* ---------- 促销 / 优惠提示条 ---------- */
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .di-promo,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .cart-coupon,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .deal-clock{
+  background:var(--amber-bg);
+  border-color:var(--amber-line);
+  color:var(--amber);
+}
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .cart-coupon em{
+  color:var(--amber);
+}
+
+/* ---------- 按钮与订单时间线 ---------- */
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .add-cart{
+  background:transparent;
+}
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .od-step i{
+  background:var(--line);
+}
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .od-step.cancel i{
+  box-shadow:0 0 0 4px var(--surface-2);
+}
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .od-step:not(:last-child)::after{
+  background:var(--line);
+}
+
+/* ---------- 骨架屏 ---------- */
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .sk{
+  background:linear-gradient(90deg,var(--surface-2) 25%,var(--card) 37%,var(--surface-2) 63%);
+  background-size:400% 100%;
+}
+
+/* ---------- AI 助手面板 ---------- */
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .ai-panel .ai-head{
+  background:var(--card);
+}
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .ai-panel .ai-body,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .ai-panel .ai-suggests{
+  background:var(--bg);
+}
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .ai-panel .ai-bubble,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .ai-panel .ai-action,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .ai-panel .ai-suggests button,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .ai-panel .ai-input,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .ai-panel .ai-btn{
+  background:var(--card);
+}
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .ai-panel .ai-msg.user .ai-bubble{
+  background:var(--brand);
+}
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .ai-panel .ai-input textarea{
+  background:var(--surface-2);
+}
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .ai-panel .ai-input textarea:focus{
+  background:var(--card);
+}
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .ai-panel .ai-action.cancelled,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .ai-panel .ai-action.expired,
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .ai-panel .ai-action.handled{
+  background:var(--surface-2);
+  border-left-color:var(--mut);
+}
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .ai-panel .ai-close:hover{
+  background:var(--surface-2);
+}
+.scr-web:is([data-theme='dark'],[data-theme='eye']) .ai-panel .ai-bubble.typing span{
+  background:var(--mut);
+}
+
+/* ============================================================
+   大字号：只放大内容区文字，不动图片、导航与固定定位元素
+   ============================================================ */
+/* 分类 / 区块标题 */
+.scr-web[data-font='large'] .cat{font-size:15px}
+.scr-web[data-font='large'] .p-sec-head h3{font-size:24px}
+.scr-web[data-font='large'] .p-sec-head span,
+.scr-web[data-font='large'] .p-sec-head a{font-size:15px}
+
+/* 首页 banner 与优惠券 */
+.scr-web[data-font='large'] .hero-banner h2{font-size:44px}
+.scr-web[data-font='large'] .web-hero h2{font-size:46px}
+.scr-web[data-font='large'] .hero-banner p{font-size:15px}
+.scr-web[data-font='large'] .hb-tag{font-size:13px}
+.scr-web[data-font='large'] .hb-btn{font-size:16px}
+.scr-web[data-font='large'] .cp-info b{font-size:15px}
+.scr-web[data-font='large'] .cp-info span{font-size:13px}
+.scr-web[data-font='large'] .cp-btn{font-size:13px}
+.scr-web[data-font='large'] .deal-clock{font-size:13px}
+
+/* 商品卡 / 列表 */
+.scr-web[data-font='large'] .g-info b{font-size:16px}
+.scr-web[data-font='large'] .g-info .g-price{font-size:22px}
+.scr-web[data-font='large'] .g-info .g-price i{font-size:14px}
+.scr-web[data-font='large'] .g-info .g-price .g-old{font-size:14px}
+.scr-web[data-font='large'] .g-info em{font-size:13px}
+.scr-web[data-font='large'] .g-tag{font-size:12px}
+.scr-web[data-font='large'] .wf-group h4{font-size:16px}
+.scr-web[data-font='large'] .wf-group a{font-size:15px}
+.scr-web[data-font='large'] .lt-tabs a{font-size:15px}
+.scr-web[data-font='large'] .lt-note{font-size:15px}
+.scr-web[data-font='large'] .crumb{font-size:14px}
+.scr-web[data-font='large'] .tag{font-size:13px}
+.scr-web[data-font='large'] .empty{font-size:15px}
+
+/* 商品详情 */
+.scr-web[data-font='large'] .detail-info h1{font-size:30px}
+.scr-web[data-font='large'] .di-price b{font-size:40px}
+.scr-web[data-font='large'] .di-price b i{font-size:20px}
+.scr-web[data-font='large'] .d-old{font-size:17px}
+.scr-web[data-font='large'] .d-tag{font-size:13px}
+.scr-web[data-font='large'] .di-sub{font-size:16px}
+.scr-web[data-font='large'] .di-promo{font-size:15px}
+.scr-web[data-font='large'] .di-sell{font-size:15px}
+.scr-web[data-font='large'] .lbl{font-size:15px}
+.scr-web[data-font='large'] .chips i{font-size:15px}
+.scr-web[data-font='large'] .stepper b{font-size:16px}
+.scr-web[data-font='large'] .di-ship b{font-size:15px}
+.scr-web[data-font='large'] .di-ship .sub{font-size:14px}
+.scr-web[data-font='large'] .add-cart,
+.scr-web[data-font='large'] .buy-now{font-size:17px}
+.scr-web[data-font='large'] .di-fav{font-size:15px}
+
+/* 购物车 */
+.scr-web[data-font='large'] .cart-coupon{font-size:15px}
+.scr-web[data-font='large'] .cs-head{font-size:15px}
+.scr-web[data-font='large'] .cs-prod b{font-size:16px}
+.scr-web[data-font='large'] .cs-price{font-size:15px}
+.scr-web[data-font='large'] .cs-price b{font-size:17px}
+.scr-web[data-font='large'] .cs-subtotal b{font-size:18px}
+.scr-web[data-font='large'] .cs-ops{font-size:15px}
+.scr-web[data-font='large'] .cs-remove{font-size:15px}
+.scr-web[data-font='large'] .cs-total{font-size:15px}
+.scr-web[data-font='large'] .cs-total i{font-size:20px}
+.scr-web[data-font='large'] .cs-total b.amt{font-size:30px}
+.scr-web[data-font='large'] .cart-settle button{font-size:17px}
+
+/* 个人中心 */
+.scr-web[data-font='large'] .mu-info b{font-size:22px}
+.scr-web[data-font='large'] .mu-info span{font-size:15px}
+.scr-web[data-font='large'] .mu-btn{font-size:15px}
+.scr-web[data-font='large'] .mu-meta b{font-size:22px}
+.scr-web[data-font='large'] .mu-meta span{font-size:14px}
+.scr-web[data-font='large'] .mo-head b{font-size:18px}
+.scr-web[data-font='large'] .mo-head span{font-size:14px}
+.scr-web[data-font='large'] .mo-head a{font-size:15px}
+.scr-web[data-font='large'] .os-grid a{font-size:15px}
+.scr-web[data-font='large'] .ms-grid a{font-size:15px}
+.scr-web[data-font='large'] .ol-info b{font-size:16px}
+.scr-web[data-font='large'] .ol-amt{font-size:16px}
+.scr-web[data-font='large'] .ol-row a{font-size:15px}
+
+/* 我的订单 / 订单详情 */
+.scr-web[data-font='large'] .oc-head{font-size:14px}
+.scr-web[data-font='large'] .oc-info b{font-size:16px}
+.scr-web[data-font='large'] .oc-qty{font-size:15px}
+.scr-web[data-font='large'] .oc-price{font-size:16px}
+.scr-web[data-font='large'] .oc-amount{font-size:15px}
+.scr-web[data-font='large'] .oc-amount b{font-size:19px}
+.scr-web[data-font='large'] .oc-canceled{font-size:14px}
+.scr-web[data-font='large'] .btn-ghost.sm,
+.scr-web[data-font='large'] .btn-primary.sm{font-size:15px}
+.scr-web[data-font='large'] .od-status b{font-size:23px}
+.scr-web[data-font='large'] .od-status span{font-size:15px}
+.scr-web[data-font='large'] .od-title{font-size:17px}
+.scr-web[data-font='large'] .od-line{font-size:15px}
+.scr-web[data-font='large'] .od-line.total b{font-size:20px}
+.scr-web[data-font='large'] .od-item{font-size:15px}
+.scr-web[data-font='large'] .od-qty{font-size:15px}
+.scr-web[data-font='large'] .od-price{font-size:16px}
+.scr-web[data-font='large'] .od-step b{font-size:15px}
+.scr-web[data-font='large'] .od-step span{font-size:13px}
+.scr-web[data-font='large'] .pay-amount b{font-size:44px}
+.scr-web[data-font='large'] .pay-method{font-size:15px}
+
+/* 登录弹窗 */
+.scr-web[data-font='large'] .modal-card h2{font-size:24px}
+.scr-web[data-font='large'] .modal-sub{font-size:15px}
+.scr-web[data-font='large'] .mode-tabs button{font-size:15px}
+.scr-web[data-font='large'] .modal-card .f-label{font-size:15px}
+.scr-web[data-font='large'] .modal-card .f-input input{font-size:16px}
+.scr-web[data-font='large'] .modal-err{font-size:14px}
+.scr-web[data-font='large'] .modal-hint{font-size:14px}
+
+/* AI 助手 */
+.scr-web[data-font='large'] .ai-head-text b{font-size:16px}
+.scr-web[data-font='large'] .ai-head-text em{font-size:13px}
+.scr-web[data-font='large'] .ai-bubble{font-size:15px}
+.scr-web[data-font='large'] .ai-suggests button{font-size:14px}
+.scr-web[data-font='large'] .ai-input textarea{font-size:15px}
+.scr-web[data-font='large'] .ai-btn{font-size:15px}
+.scr-web[data-font='large'] .ai-action-tag,
+.scr-web[data-font='large'] .ai-action-status,
+.scr-web[data-font='large'] .ai-action-note{font-size:13px}
+.scr-web[data-font='large'] .ai-action-summary{font-size:15px}

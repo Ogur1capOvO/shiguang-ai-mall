@@ -1,0 +1,13 @@
+**
+!deploy/
+!deploy/nginx.conf
+!deploy/Dockerfile.web
+!index.html
+!vite.config.js
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!src/
+!src/**
+!public/
+!public/**
